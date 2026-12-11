@@ -1,3 +1,5 @@
-from .tok import tokenizer,embedding
-from .recunn import recurent
-from .rnnc import layer
+"""Compatibility imports for the RNN package."""
+
+from models.neural.rnn import embedding, layer, recurent, tokenizer
+
+__all__ = ["embedding", "layer", "recurent", "tokenizer"]

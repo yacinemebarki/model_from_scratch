@@ -3,6 +3,25 @@
 Welcome to my **Machine Learning & Deep Learning Projects** repository!  
 This repository showcases my journey from classical machine learning models to advanced deep learning architectures, including Transformers and Language Models (LM/LLM). Each project is documented with theory, implementation, results, and reflections.
 
+## Current source layout
+
+Model implementations are grouped under [`models/`](models/README.md):
+
+- [`models/supervised/`](models/supervised/README.md) separates linear regression
+  from classification and regression models.
+- [`models/unsupervised/`](models/unsupervised/README.md) contains unsupervised
+  models such as K-Means.
+- [`models/neural/`](models/neural/README.md) contains feedforward, CNN, and RNN
+  implementations.
+- [`models/transformers/`](models/transformers/README.md) contains the BERT-style
+  and GPT-style implementations.
+- [`models/text/`](models/text/README.md) contains TF-IDF preprocessing.
+
+The detailed explanations below are retained. Run the lightweight automated
+checks with `python -m unittest discover -s tests`. The former `test.py` demo is
+kept under [`examples/`](examples/README.md); it also uses optional comparison
+libraries and a TensorFlow dataset.
+
 ## 🔹 Table of Contents
 
 - [About](#about)  
@@ -35,13 +54,13 @@ The goal is to build a strong foundation, document each step, and provide reprod
 
 | Model / Project | Type | Description |
 |-----------------|------|-------------|
-| [Linear Regression](#linear-regression) | ML | Predict continuous targets using a linear approach ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/my_models.py)) |
-| [Logistic Regression](#logistic-regression) | ML | Binary/multi-class classification ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/my_models.py)) |
-| [TF-IDF (Term Frequency – Inverse Document Frequency)](#TF-IDF) | NLP | Text vectorization for ML models ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/TFIDf.py)) |
+| [Linear Regression](#linear-regression) | ML | Predict continuous targets using a linear approach ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/supervised/linear_regression.py)) |
+| [Logistic Regression](#logistic-regression) | ML | Binary/multi-class classification ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/supervised/classification/logistic_regression.py)) |
+| [TF-IDF (Term Frequency – Inverse Document Frequency)](#TF-IDF) | NLP | Text vectorization for ML models ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/text/tfidf.py)) |
 | [Decision Tree Models](#decision-tree-models) | ML/DL | Tree-based models for regression and classification ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/decision_tree_algorithm.py)) |
-| [K-Means Clustering](#k-means-clustering) | ML | Unsupervised clustering algorithm ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/k_means.py)) |
-| [Softmax Classifier](#softmax-classifier) | DL | Multi-class classification ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/softmax_regressor.py)) |
-| [Feedforward Neural Network](#feedforward-neural-network) | DL | Fully connected neural network ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/neurel_network.py)) |
+| [K-Means Clustering](#k-means-clustering) | ML | Unsupervised clustering algorithm ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/unsupervised/k_means.py)) |
+| [Softmax Classifier](#softmax-classifier) | DL | Multi-class classification ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/supervised/classification/softmax_regression.py)) |
+| [Feedforward Neural Network](#feedforward-neural-network) | DL | Fully connected neural network ([Code](https://github.com/yacinemebarki/model_from_scratch/blob/main/models/neural/feedforward.py)) |
 
 
  # Linear Regression 
@@ -860,26 +879,28 @@ print(result)
 ## 🔹 Repository Structure
 model_from_scratch/
 │
-├─ cnn/
-│   ├─ convnn.py
-│   ├─ conv.py
-│   ├─ flatt.py
-│   └─ maxpool.py
-│
-├─ rnn/
-│   ├─ tok.py
-│   ├─ recunn.py
-│   └─ rnn.py
-│
-├─ my_models.py
-├─ my_models.py
-├─ decision_tree_alogrithm.py
-├─ k_means.py
-├─ TFIDF.py
-├─ neural_network.py
-├─ softmax_regressor.py
-├─ README.md
-└─ requirements.txt
+├─ models/
+│   ├─ supervised/
+│   │   ├─ linear_regression.py
+│   │   ├─ classification/
+│   │   └─ regression/
+│   ├─ unsupervised/
+│   │   └─ k_means.py
+│   ├─ neural/
+│   │   ├─ feedforward.py
+│   │   ├─ cnn/
+│   │   └─ rnn/
+│   ├─ transformers/
+│   │   ├─ bert/
+│   │   └─ gpt/
+│   └─ text/
+│       └─ tfidf.py
+├─ examples/
+│   └─ model_comparison_demo.py
+├─ tests/
+│   └─ test_model_layout.py
+├─ my_models.py (legacy imports)
+└─ README.md
 ## 🔹 Contributing
 
 Contributions are welcome! This project aims to be a learning and reference repository for implementing ML and DL models from scratch. You can contribute by:
@@ -908,8 +929,6 @@ Please ensure your code is well-commented and follows the existing project struc
 This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.
 
 You are free to use, modify, and distribute this code for personal, educational, or commercial purposes, as long as proper attribution is given.
-
-
 
 
 

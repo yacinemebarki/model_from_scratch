@@ -1,3 +1,5 @@
-from .gptt import gpt
-from .decoder import deco
-from .masked_self_attention import mssa
+"""Compatibility imports for the GPT-style transformer package."""
+
+from models.transformers.gpt import deco, gpt, mssa
+
+__all__ = ["deco", "gpt", "mssa"]
